@@ -1,4 +1,4 @@
-export function dia01(inputArr: string[]): Number[] {
+export function dia01(inputArr: string[]): number[] {
   // Formateig compartit
   const resultsMap = new Map<string, number>();
   for (const e of inputArr) {

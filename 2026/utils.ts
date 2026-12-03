@@ -19,7 +19,7 @@ async function getInput(dia: number): Promise<string> {
       fs.readFile(`${exemplesPath}/${dia}.txt`, (err, data) => {
         if (err) reject(err)
         console.info("Input llegit de l'exemple");
-        resolve(data.toString())
+        resolve(data.toString().trim())
       })
     })
   } else {
@@ -38,7 +38,7 @@ async function getInput(dia: number): Promise<string> {
           resolve(inputWeb)
         } else {
           console.info("Input llegit de cache")
-          resolve(data.toString())
+          resolve(data.toString().trim())
         }
       })
     })
@@ -66,7 +66,7 @@ async function inputFromWeb(dia: number): Promise<string> {
       res.setEncoding("utf8");
       let body = "";
       res.on("data", (chunk: string) => (body += chunk));
-      res.on("end", () => resolve(body));
+      res.on("end", () => resolve(body.trim()));
     });
     req.on("error", reject);
     req.end();
